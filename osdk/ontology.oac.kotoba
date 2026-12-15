@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-2394
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.cementmilladvisor.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-2394")
+  (:iri-base "https://itonami.cloud/ns/cement-mill-advisor#")
+
+  (class :cement-mill-advisor/CementBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:cement-mill-advisor/DomainGovernedArtifact])
+    (:primary-key :cement-mill-advisor/entityId)
+    (:required [:cement-mill-advisor/entityId :cement-mill-advisor/batchCode :cement-mill-advisor/intakeTimestamp :cement-mill-advisor/rawMaterialMassKg :cement-mill-advisor/finishedProductMassKg :cement-mill-advisor/qualityVerified :cement-mill-advisor/shipmentStatus])
+    (:invariant "A CementBatch cannot transition to shipmentStatus 'dispatched' unless qualityVerified is true.")
+    (:meaning "governor"))
+
+  (class :cement-mill-advisor/KilnOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:cement-mill-advisor/DomainGovernedArtifact])
+    (:primary-key :cement-mill-advisor/entityId)
+    (:required [:cement-mill-advisor/entityId :cement-mill-advisor/kilnId :cement-mill-advisor/startTimestamp :cement-mill-advisor/endTimestamp :cement-mill-advisor/peakTemperatureCelsius :cement-mill-advisor/fuelConsumptionM3 :cement-mill-advisor/stackEmissionsScreened])
+    (:invariant "A KilnOperation must have both startTimestamp and endTimestamp set, and peakTemperatureCelsius must exceed 1400.")
+    (:meaning "governor"))
+
+  (class :cement-mill-advisor/QualityStandardChecklist
+    (:extends [:kotoba/Resource])
+    (:implements [:cement-mill-advisor/DomainGovernedArtifact])
+    (:primary-key :cement-mill-advisor/entityId)
+    (:required [:cement-mill-advisor/entityId :cement-mill-advisor/jurisdictionCode :cement-mill-advisor/standardVersion :cement-mill-advisor/checklistItemsTotal :cement-mill-advisor/checklistItemsPassed :cement-mill-advisor/lastVerifiedTimestamp])
+    (:invariant "If thresholdExceeded is true on an EmissionsRecord, the associated KilnOperation must be flagged for review.")
+    (:meaning "invariant"))
+
+  (class :cement-mill-advisor/MillTestCertificate
+    (:extends [:kotoba/Resource])
+    (:implements [:cement-mill-advisor/DomainGovernedArtifact])
+    (:primary-key :cement-mill-advisor/entityId)
+    (:required [:cement-mill-advisor/entityId :cement-mill-advisor/certificateNumber :cement-mill-advisor/issuedTimestamp :cement-mill-advisor/compressiveStrengthMpa :cement-mill-advisor/finenessBlaineValue :cement-mill-advisor/dualActuationConfirmed])
+    (:invariant "A MillTestCertificate with dualActuationConfirmed true must have a linked CementBatch with shipmentStatus 'dispatched'.")
+    (:meaning "invariant"))
+
+  (class :cement-mill-advisor/RobotQualityLab
+    (:extends [:kotoba/Resource])
+    (:implements [:cement-mill-advisor/DomainGovernedArtifact])
+    (:primary-key :cement-mill-advisor/entityId)
+    (:required [:cement-mill-advisor/entityId :cement-mill-advisor/labStationId :cement-mill-advisor/calibrationTimestamp :cement-mill-advisor/testsPerformedToday :cement-mill-advisor/robotArmStatus :cement-mill-advisor/automationLevel])
+    (:invariant "A RobotQualityLab must have been calibrated within the last 30 days (calibrationTimestamp within 30 days of current time) to perform tests.")
+    (:meaning "invariant"))
+
+  (class :cement-mill-advisor/EmissionsRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:cement-mill-advisor/DomainGovernedArtifact])
+    (:primary-key :cement-mill-advisor/entityId)
+    (:required [:cement-mill-advisor/entityId :cement-mill-advisor/measurementId :cement-mill-advisor/measuredTimestamp :cement-mill-advisor/noxMgPerM3 :cement-mill-advisor/co2MgPerM3 :cement-mill-advisor/particulateMgPerM3 :cement-mill-advisor/thresholdExceeded])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record of kiln-stack emissions measurements screened against regulatory thresholds."))
+
+  (relation :cement-mill-advisor/batchProducedByKiln
+    (:from :cement-mill-advisor/CementBatch)
+    (:to :cement-mill-advisor/KilnOperation)
+    (:foreign-key :cement-mill-advisor/entityId))
+
+  (relation :cement-mill-advisor/batchVerifiedByChecklist
+    (:from :cement-mill-advisor/CementBatch)
+    (:to :cement-mill-advisor/QualityStandardChecklist)
+    (:foreign-key :cement-mill-advisor/entityId))
+
+  (relation :cement-mill-advisor/batchCertifiedByCertificate
+    (:from :cement-mill-advisor/CementBatch)
+    (:to :cement-mill-advisor/MillTestCertificate)
+    (:foreign-key :cement-mill-advisor/entityId))
+
+  (relation :cement-mill-advisor/certificateTestedByRobotLab
+    (:from :cement-mill-advisor/MillTestCertificate)
+    (:to :cement-mill-advisor/RobotQualityLab)
+    (:foreign-key :cement-mill-advisor/entityId))
+
+  (relation :cement-mill-advisor/kilnEmitsRecord
+    (:from :cement-mill-advisor/KilnOperation)
+    (:to :cement-mill-advisor/EmissionsRecord)
+    (:foreign-key :cement-mill-advisor/entityId))
+
+  (action :cement-mill-advisor/register-cement-batch
+    (:target :cement-mill-advisor/CementBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new cement batch at intake with raw material mass and assigns a batch code."))
+
+  (action :cement-mill-advisor/screen-kiln-emissions
+    (:target :cement-mill-advisor/EmissionsRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Screens a kiln-stack emissions measurement against regulatory thresholds and flags exceedances."))
+
+  (action :cement-mill-advisor/verify-quality-checklist
+    (:target :cement-mill-advisor/QualityStandardChecklist)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Verifies all checklist items for a jurisdiction-specific cement quality standard and updates pass count."))
+
+  (action :cement-mill-advisor/issue-mill-test-certificate
+    (:target :cement-mill-advisor/MillTestCertificate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a Mill Test Certificate for a verified batch, recording compressive strength and fineness results."))
+
+  (action :cement-mill-advisor/calibrate-robot-lab
+    (:target :cement-mill-advisor/RobotQualityLab)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Performs calibration on a robotic quality lab station and records the calibration timestamp."))
+
+  (action :cement-mill-advisor/dispatch-batch-shipment
+    (:target :cement-mill-advisor/CementBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the shipment status of a quality-verified batch to dispatched for dual actuation."))
+
+)

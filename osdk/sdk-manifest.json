@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-239-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic2394",
+  "ontologySha256": "cb7072507f6cbea2ffe8d2ba51711a9a9d84ee93331481a8aa75b9fd22d13f64",
+  "ontologyMetadataSha256": "71db04e5f10bedd0a73c30bfbd1757aa7941ca86f0608d4bf58264e699679c00",
+  "sdkTreeSha256": "75c5746dba6be4d3625cb273ec6173ea6c524dd381477a25cad04a689258a261",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "63eb89d56d5e905106f9a26427ce372b2dc449d57b1dfe41be23c7d290b89f74"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "9298a3d72cf97a9f93b8a5ec81f8871e15b0847e73406e069c2d0cde206a4c58"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "7a2ebb7858c097e2026fdfbebd153397f49401949688fbda295554c01928279a"
+    },
+    {
+      "path": "sdk/ontology/actions/calibrateRobotLab.ts",
+      "sha256": "825f9927976455a50a7c3f8facb000291586080315053755837d5d0c57e9b9a3"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchBatchShipment.ts",
+      "sha256": "82665eb332fabd96b81cf3462dbf8764252a8ea270d4f66344ee2e281d1f49b9"
+    },
+    {
+      "path": "sdk/ontology/actions/issueMillTestCertificate.ts",
+      "sha256": "545ee19f383d9f486c779f2de64af03d45567df4a303928f0013838f4bbaa07f"
+    },
+    {
+      "path": "sdk/ontology/actions/registerCementBatch.ts",
+      "sha256": "7c7fea87eaba0f358606b3c177ca71a2a0660b1ab0ca3a61131714b3388b6f7e"
+    },
+    {
+      "path": "sdk/ontology/actions/screenKilnEmissions.ts",
+      "sha256": "6e81cb8333edd6769192f5313c9a51dba96c565c179b3161b87c451fe89fd907"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyQualityChecklist.ts",
+      "sha256": "9178aeb146807e83ba2aad19729703ac7e3bce3a52fcb40bdac5b42d0d459b10"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "62907c735da319008c414c862b0c18a4ad57a859ff18899a697ee626b4a12bf3"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "4c362147c92872c5de63b6444c8b658bf1a378ef3c296eb86f42ca354c371506"
+    },
+    {
+      "path": "sdk/ontology/objects/CementBatch.ts",
+      "sha256": "2a208680bf0d8f1abedff9106cea6fef11170853f6a0353fb351c37c2ef4b1ab"
+    },
+    {
+      "path": "sdk/ontology/objects/EmissionsRecord.ts",
+      "sha256": "2be04d25a1d655cb75e204b6663b3539c0a401ccfdcb0715d0f60f267192824b"
+    },
+    {
+      "path": "sdk/ontology/objects/KilnOperation.ts",
+      "sha256": "dd1187b62334b6dfe0963faf9105228a568495ab8f6f72bf8a01e3b2807598aa"
+    },
+    {
+      "path": "sdk/ontology/objects/MillTestCertificate.ts",
+      "sha256": "8da698f70bd34350a460497ca23075229de5e16cd6d917a0a858adfd5511fe32"
+    },
+    {
+      "path": "sdk/ontology/objects/QualityStandardChecklist.ts",
+      "sha256": "f2f3fd36cef9159a211418c789c9eb57d6d788a4ccd314204aaac65fd99c1671"
+    },
+    {
+      "path": "sdk/ontology/objects/RobotQualityLab.ts",
+      "sha256": "f11c73541ee927b72b3aa10380016d0e5658730ecc8df83e1fdcaede3403ff6d"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
