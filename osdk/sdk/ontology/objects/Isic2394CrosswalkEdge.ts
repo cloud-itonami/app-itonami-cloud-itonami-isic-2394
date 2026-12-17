@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KilnOperation } from './KilnOperation.js';
+import type { Isic2394ConceptNode } from './Isic2394ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EmissionsRecord {
+export namespace Isic2394CrosswalkEdge {
   export type PropertyKeys =
-    | 'co2MgPerM3'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'measuredTimestamp'
-    | 'measurementId'
-    | 'noxMgPerM3'
-    | 'particulateMgPerM3'
-    | 'thresholdExceeded'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly kilnOperations: $SingleLinkAccessor<KilnOperation>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic2394ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Co2MgPerM3'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly co2MgPerM3: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,15 +58,15 @@ export namespace EmissionsRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +82,33 @@ export namespace EmissionsRecord {
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredTimestamp'
+     *   display name: 'MappingRelation'
      */
-    readonly measuredTimestamp: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasurementId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly measurementId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NoxMgPerM3'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly noxMgPerM3: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParticulateMgPerM3'
+     *   display name: 'TargetConceptCode'
      */
-    readonly particulateMgPerM3: $PropType['double'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ThresholdExceeded'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly thresholdExceeded: $PropType['boolean'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace EmissionsRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EmissionsRecord, EmissionsRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2394CrosswalkEdge, Isic2394CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EmissionsRecord.Props = keyof EmissionsRecord.Props,
-  > = $Osdk.Instance<EmissionsRecord, OPTIONS, K>;
+    K extends keyof Isic2394CrosswalkEdge.Props = keyof Isic2394CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic2394CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EmissionsRecord.Props = keyof EmissionsRecord.Props,
+    K extends keyof Isic2394CrosswalkEdge.Props = keyof Isic2394CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EmissionsRecord extends $ObjectTypeDefinition {
+export interface Isic2394CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EmissionsRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2394CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EmissionsRecord.ObjectSet;
-    props: EmissionsRecord.Props;
-    linksType: EmissionsRecord.Links;
-    strictProps: EmissionsRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'EmissionsRecord';
-    description: 'A record of kiln-stack emissions measurements screened against regulatory thresholds.';
-    displayName: 'Emissions Record';
+    objectSet: Isic2394CrosswalkEdge.ObjectSet;
+    props: Isic2394CrosswalkEdge.Props;
+    linksType: Isic2394CrosswalkEdge.Links;
+    strictProps: Isic2394CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic2394CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-2394 concepts to external registries.';
+    displayName: 'ISIC-2394 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,30 @@ export interface EmissionsRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      kilnOperations: $ObjectMetadata.Link<KilnOperation, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic2394ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Co2MgPerM3'
+       *   display name: 'CanonicalTargetId'
        */
-      co2MgPerM3: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,15 +193,15 @@ export interface EmissionsRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +217,33 @@ export interface EmissionsRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredTimestamp'
+       *   display name: 'MappingRelation'
        */
-      measuredTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasurementId'
+       *   display name: 'OntologyVerificationState'
        */
-      measurementId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NoxMgPerM3'
+       *   display name: 'RepositoryAnchorId'
        */
-      noxMgPerM3: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParticulateMgPerM3'
+       *   display name: 'TargetConceptCode'
        */
-      particulateMgPerM3: $PropertyDef<'double', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ThresholdExceeded'
+       *   display name: 'TargetSchemeCode'
        */
-      thresholdExceeded: $PropertyDef<'boolean', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface EmissionsRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.EmissionsRecord';
+    rid: 'ri.Isic2394CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EmissionsRecord = {
+export const Isic2394CrosswalkEdge = {
   type: 'object',
-  apiName: 'EmissionsRecord',
+  apiName: 'Isic2394CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EmissionsRecord',
+    rid: 'ri.Isic2394CrosswalkEdge',
   },
-} satisfies EmissionsRecord & { internalDoNotUseMetadata: { rid: string } } as EmissionsRecord;
+} satisfies Isic2394CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic2394CrosswalkEdge;
