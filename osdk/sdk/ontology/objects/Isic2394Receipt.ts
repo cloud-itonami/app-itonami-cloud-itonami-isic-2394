@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KilnOperation } from './KilnOperation.js';
-import type { QualityStandardChecklist } from './QualityStandardChecklist.js';
-import type { MillTestCertificate } from './MillTestCertificate.js';
+import type { Isic2394SchemeEntry } from './Isic2394SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CementBatch {
+export namespace Isic2394Receipt {
   export type PropertyKeys =
-    | 'batchCode'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
-    | 'finishedProductMassKg'
     | 'governanceStatus'
-    | 'intakeTimestamp'
-    | 'qualityVerified'
-    | 'rawMaterialMassKg'
-    | 'shipmentStatus'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly certificates: MillTestCertificate.ObjectSet;
-    readonly checklists: QualityStandardChecklist.ObjectSet;
-    readonly kilnOperations: KilnOperation.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic2394SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,21 +58,9 @@ export namespace CementBatch {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FinishedProductMassKg'
-     */
-    readonly finishedProductMassKg: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -85,27 +70,39 @@ export namespace CementBatch {
     /**
      *   property status: active
      *
-     *   display name: 'IntakeTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly intakeTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QualityVerified'
+     *   display name: 'ReceiptId'
      */
-    readonly qualityVerified: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RawMaterialMassKg'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly rawMaterialMassKg: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShipmentStatus'
+     *   display name: 'RootCid'
      */
-    readonly shipmentStatus: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -118,38 +115,44 @@ export namespace CementBatch {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CementBatch, CementBatch.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2394Receipt, Isic2394Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CementBatch.Props = keyof CementBatch.Props,
-  > = $Osdk.Instance<CementBatch, OPTIONS, K>;
+    K extends keyof Isic2394Receipt.Props = keyof Isic2394Receipt.Props,
+  > = $Osdk.Instance<Isic2394Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CementBatch.Props = keyof CementBatch.Props,
+    K extends keyof Isic2394Receipt.Props = keyof Isic2394Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CementBatch extends $ObjectTypeDefinition {
+export interface Isic2394Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CementBatch';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2394Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CementBatch.ObjectSet;
-    props: CementBatch.Props;
-    linksType: CementBatch.Links;
-    strictProps: CementBatch.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CementBatch';
-    description: 'A production batch of cement from the finish mill, tracked from raw intake through quality verification to shipment.';
-    displayName: 'Cement Batch';
+    objectSet: Isic2394Receipt.ObjectSet;
+    props: Isic2394Receipt.Props;
+    linksType: Isic2394Receipt.Links;
+    strictProps: Isic2394Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic2394Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-2394.';
+    displayName: 'ISIC-2394 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,26 +160,24 @@ export interface CementBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      certificates: $ObjectMetadata.Link<MillTestCertificate, true>;
-      checklists: $ObjectMetadata.Link<QualityStandardChecklist, true>;
-      kilnOperations: $ObjectMetadata.Link<KilnOperation, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic2394SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchCode'
+       *   display name: 'CanonicalTargetId'
        */
-      batchCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,21 +193,9 @@ export interface CementBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FinishedProductMassKg'
-       */
-      finishedProductMassKg: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,27 +205,39 @@ export interface CementBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntakeTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      intakeTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QualityVerified'
+       *   display name: 'ReceiptId'
        */
-      qualityVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RawMaterialMassKg'
+       *   display name: 'RepositoryAnchorId'
        */
-      rawMaterialMassKg: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShipmentStatus'
+       *   display name: 'RootCid'
        */
-      shipmentStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,22 +250,28 @@ export interface CementBatch extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CementBatch';
+    rid: 'ri.Isic2394Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CementBatch = {
+export const Isic2394Receipt = {
   type: 'object',
-  apiName: 'CementBatch',
+  apiName: 'Isic2394Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CementBatch',
+    rid: 'ri.Isic2394Receipt',
   },
-} satisfies CementBatch & { internalDoNotUseMetadata: { rid: string } } as CementBatch;
+} satisfies Isic2394Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic2394Receipt;
